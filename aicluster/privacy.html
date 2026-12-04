@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiCluster Privacy Policy</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav><a href="../">All apps</a></nav>
+<h1>AiCluster Privacy Policy</h1>
+<p class="meta"><strong>App:</strong> AiCluster (<code>com.aicluster.app</code>) &middot; <strong>Developer:</strong> sgateori &middot; <strong>Last updated:</strong> 2026-12-04</p>
+
+<p>AiCluster runs AI language and image models on your phone, can split a large model across several of your phones on the same network, and can optionally talk to cloud AI providers with your own API key. It has no accounts, shows no ads and sells no data. The developer runs no server for this app and never receives your prompts, chats, images or files. This page says what stays on your phone and what leaves it.</p>
+
+<h2>What stays on your device</h2>
+<p>Your chats, remembered facts (memory), companions and tasks are stored only in the app's private storage on your phone. They are encrypted with AES, using a key kept in Android Keystore-backed secure storage. API keys and tokens you enter (cloud providers, Hugging Face, the local server key, tunnel tokens) are kept in that secure storage, not in plain files. Downloaded models and app settings are stored in the app's storage. Android cloud backup and device-to-device transfer are turned off for the app. Uninstalling the app deletes its stored data. The developer cannot see any of it.</p>
+<p>Files and pictures you attach are read on the phone. Text from documents (such as PDFs) is extracted on the phone. Pictures you choose to save go to your gallery.</p>
+
+<h2>What leaves your device, and only when you use it</h2>
+<ul>
+<li><strong>Cloud AI providers (optional):</strong> if you pick a cloud model, the chat you send (your messages, earlier messages in that chat, the system prompt and companion description, text from attached files, and attached images) goes directly from your phone to the provider you chose, using your own API key: OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Kimi (Moonshot), NVIDIA, Stability AI, or a custom address you enter. Remembered facts are not sent to cloud models. That provider is a third party; its own privacy policy and terms apply to what you send. The developer does not receive it.</li>
+<li><strong>Model downloads (optional):</strong> models are downloaded from Hugging Face (<code>huggingface.co</code>). Hugging Face sees your phone's IP address and which model you download. If you enter a Hugging Face token, it is sent to Hugging Face with the download. Hugging Face's policy applies.</li>
+<li><strong>Phone cluster (optional):</strong> when you join phones into a cluster, model data and the tokens being processed are sent directly between your phones over your local network. Phones are paired by scanning a QR code or by a scan of your Wi-Fi network. This traffic does not go to the internet or the developer, and it is not encrypted by the app, so use it only on a network you trust.</li>
+<li><strong>Local AI server (optional):</strong> the app can serve the loaded model to other apps through an OpenAI-compatible server. By default it listens only on the phone itself and needs an API key. If you turn on network access, devices on your local network can reach it over plain http. If you turn on a Cloudflare or ngrok tunnel, requests and answers pass through that company's servers so you can reach the server from the internet; that company's policy applies.</li>
+<li><strong>Voice input (optional):</strong> when you tap the microphone, speech is turned into text by your phone's speech recognition service. Depending on your phone and its settings, that service may process the audio on the phone or on its provider's servers (for example Google), under that provider's policy. Read-aloud uses your phone's text-to-speech engine.</li>
+<li><strong>Fonts:</strong> the app may download a typeface from Google's font servers the first time it is shown. Google sees your phone's IP address for that download.</li>
+</ul>
+
+<h2>Crash reports (Firebase Crashlytics)</h2>
+<p>To find and fix crashes, the app uses Google Firebase Crashlytics. Google acts as a service provider processing this data for us. The app does not use Firebase Analytics, advertising or push messaging.</p>
+<p>Crash reports are <strong>always sent from release versions of the app</strong>. There is no switch to turn them off; Settings, Privacy says that crash reports are sent. If you do not want crash reports sent, do not install or use the app.</p>
+<table>
+<tr><th>Data</th><th>Purpose</th></tr>
+<tr><td>Crash and error reports: the stack trace and the error text, after the cleaning described below</td><td>Find and fix bugs</td></tr>
+<tr><td>App name, version and build; Android version; device maker and model, chip (SoC), total and free memory and a memory tier; GPU name</td><td>Reproduce crashes on the same kind of device</td></tr>
+<tr><td>Inference and image-generation settings, whether a model is loaded, the loaded model's file name, the runtime and backend used, GPU use, context size used, and generation progress</td><td>Reproduce crashes in model loading and generation</td></tr>
+<tr><td>The last few warning and error lines from the app's own log, after cleaning</td><td>See what happened just before a problem</td></tr>
+<tr><td>Identifiers Firebase creates for the install (an installation ID)</td><td>Group reports from the same install</td></tr>
+</table>
+<p>The app is designed not to send your prompts, chats, generated images, attached files, file paths, cluster phone addresses, or any user ID. Before a report leaves the phone, the app removes API keys, tokens and file paths from the error text and log lines, and drops screen details that could hold your text.</p>
+<p><strong>Limit:</strong> this cleaning is not complete. It does not remove network addresses, so an error text written by the system or a library (for example a failed connection) can include a host name or a local IP address, such as that of a cluster phone or a custom server. An error message returned by a cloud provider is recorded as that provider wrote it.</p>
+<p>Google may see your phone's IP address when the upload happens and may derive an approximate country or region from it. The app itself never reads your location. Data is sent over HTTPS. Retention is set by Google's defaults for Firebase. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>What we do not collect</h2>
+<p>We do not collect your prompts, chats, memory, companions, tasks, images, files, voice, API keys, location, contacts, advertising ID, or any account or personal information. We do not sell data and do not use it for advertising.</p>
+
+<h2>Permissions</h2>
+<p>Internet (cloud models, model downloads, the cluster, the local server and crash reports); microphone (only while you use voice input); camera (only to scan a cluster pairing QR code); notifications (image-generation progress, and companion check-ins you set up); foreground service of the data-sync type and wake lock (keep a long image generation running when you leave the app or the screen turns off); start after reboot (restore scheduled companion check-ins); and storage write access on Android 9 and 10 only (save pictures and downloads there). No location, contacts or all-files access.</p>
+
+<h2>Your choices and deleting data</h2>
+<p>Everything except crash reports happens only when you use that feature. Delete chats, memory, companions, tasks and models in the app, or uninstall to remove all local data. Remove an API key to stop using that provider. We have no account system, so we cannot look up your data by name. To ask us to delete crash reports, email us the approximate time of the crash and your device model, and we will delete what we can match. We cannot delete data held by a cloud provider, Hugging Face, Cloudflare or ngrok; ask them directly.</p>
+
+<h2>Children</h2>
+<!-- OPEN: Play target age group (13+ or 18+); this section only says the app is not directed at children. -->
+<p>AiCluster is not directed at children. We do not knowingly collect personal information from children; if you believe a child has sent us data, email us and we will delete what we can match.</p>
+
+<h2>Changes</h2>
+<p>If this changes, the date above changes and the app update notes will say so.</p>
+
+<h2>Contact</h2>
+<p>sgateori@proton.me</p>
+</body>
+</html>
