@@ -38,8 +38,8 @@
 <tr><td>The last few warning and error lines from the app's own log, after cleaning</td><td>See what happened just before a problem</td></tr>
 <tr><td>Identifiers Firebase creates for the install (an installation ID)</td><td>Group reports from the same install</td></tr>
 </table>
-<p>The app is designed not to send your prompts, chats, generated images, attached files, file paths, cluster phone addresses, or any user ID. Before a report leaves the phone, the app removes API keys, tokens and file paths from the error text and log lines, and drops screen details that could hold your text.</p>
-<p><strong>Limit:</strong> this cleaning is not complete. It does not remove network addresses, so an error text written by the system or a library (for example a failed connection) can include a host name or a local IP address, such as that of a cluster phone or a custom server. An error message returned by a cloud provider is recorded as that provider wrote it.</p>
+<p>The app is designed not to send your prompts, chats, generated images, attached files, file paths, IP addresses (including those of cluster phones), or any user ID. Before a report leaves the phone, the app removes API keys, tokens, file paths and IP addresses from the error text and log lines, and drops screen details that could hold your text.</p>
+<p><strong>Limit:</strong> host names are not removed, so a failed connection to a server you entered by name can show that name. An error message returned by a cloud provider is recorded as that provider wrote it, apart from the removals above.</p>
 <p>Google may see your phone's IP address when the upload happens and may derive an approximate country or region from it. The app itself never reads your location. Data is sent over HTTPS. Retention is set by Google's defaults for Firebase. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
 <h2>What we do not collect</h2>
