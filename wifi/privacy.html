@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WifiScanning Privacy Policy</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav><a href="../">All apps</a></nav>
+<h1>WifiScanning Privacy Policy</h1>
+<p class="meta"><strong>App:</strong> WifiScanning (<code>sh.wifiscanning.app</code>) &middot; <strong>Developer:</strong> sgateori &middot; <strong>Last updated:</strong> 2026-12-05</p>
+
+<p>WifiScanning lists the Wi-Fi networks around you, can log them together with your position into sessions and show them on a map, and has a Bluetooth tab that lists nearby Bluetooth Low Energy (BLE) devices. This page describes version 0.1.4.</p>
+
+<h2>What the app collects, and where it stays</h2>
+<p>The app has no account system and no developer server. Everything it collects is stored on your phone only and is not uploaded or shared by the app:</p>
+<ul>
+<li><strong>Wi-Fi networks:</strong> the name (SSID), MAC address (BSSID), security type, channel and signal strength of networks near you, with the time and your precise location when each was seen. Android requires precise location and the &quot;Nearby devices&quot; permission before it gives an app Wi-Fi scan results.</li>
+<li><strong>Sessions and map:</strong> when you start a logging session, the app records those networks and your positions in a local database. A foreground notification is shown while logging runs, and logging can continue while the screen is off or the app is closed. You can stop it at any time. The app does not ask for background location outside a running session.</li>
+<li><strong>Bluetooth tab:</strong> the tab lists nearby BLE devices with the name and Bluetooth address each one advertises, its maker ID, advertised services and signal strength. Device names can contain personal names. In this version these results are shown live while the tab is open, are kept in memory only, are not saved to the database and are not exported; scanning stops when you leave the tab. Android treats Bluetooth scans as location data, so the tab also asks for precise location. Wi-Fi scanning never asks for the Bluetooth permission.</li>
+<li><strong>Vendor names:</strong> the maker shown for a MAC address comes from a table bundled inside the app, so no lookup is sent anywhere.</li>
+<li><strong>Settings:</strong> your choices (including the privacy zone and the crash-report switch) are stored on the phone.</li>
+</ul>
+<p>The app disables Android cloud backup of its data (<code>allowBackup</code> is off).</p>
+
+<h2>Location</h2>
+<p>Precise location is used to attach a position to the networks you scan, to draw them on the map, and because Android ties Wi-Fi and Bluetooth scan results to it. It is never sent to the developer, to Firebase, or to the map host. You can set a <em>privacy zone</em> (a circle around a place, such as your home) in Settings; positions inside it are not logged. The zone is stored only on the phone.</p>
+
+<h2>Offline map downloads</h2>
+<p>The only network request the app's own code makes is when you choose to download an offline map region. The app then contacts the map host, <code>build.protomaps.com</code> (public Protomaps map builds), over HTTPS and fetches parts of a map file. The host can see your IP address, the app's user-agent and which parts of the file are requested, which reflects the region you chose. The app sends no account, device identifier, scan data or location of your own position. The host's own privacy practices apply to what it does with that connection. Downloaded maps are stored on the phone. If you never download a map region, the app makes no map request.</p>
+
+<h2>Export</h2>
+<p>You can export your sessions as CSV, WiGLE CSV, KML, GPX or GeoJSON. The file is created on the phone and handed to the app you pick in Android's share sheet. From then on it is under that app's or service's terms, not ours; exported files contain network names, MAC addresses and positions, so check where you send them.</p>
+
+<h2>USB adapter page</h2>
+<p>If you plug in an external Wi-Fi adapter with an OTG cable, the app shows what the phone detects about it (chipset and status). This is local: nothing about the adapter is sent anywhere. The app only listens passively.</p>
+
+<h2>Crash reports (Firebase Crashlytics)</h2>
+<p>To fix crashes, the app uses Google Firebase Crashlytics. Google acts as a service provider processing this data for us. A crash report contains technical data such as the stack trace, app version, Android version and device model, and an installation identifier created by Firebase. We do not add Wi-Fi names, MAC addresses, Bluetooth names or addresses, or locations to crash reports, and we do not set user IDs or custom keys. The app does not use Firebase Analytics or advertising identifiers.</p>
+<p>The <em>Crash reports</em> switch in Settings controls this. It is on by default, and the first-run notice tells you so. Turn it off at any time and the app stops sending reports. Debug builds never send them. Using Firebase means the app has the Android INTERNET permission, which Firebase and the map download need.</p>
+
+<h2>Permissions</h2>
+<table>
+<tr><th>Permission</th><th>Why</th></tr>
+<tr><td>Precise and approximate location</td><td>Positions for scans and maps; required by Android for Wi-Fi and Bluetooth scan results</td></tr>
+<tr><td>Nearby Wi-Fi devices, Wi-Fi state and change</td><td>Read and start Wi-Fi scans</td></tr>
+<tr><td>Bluetooth scan (Nearby devices)</td><td>The Bluetooth tab, only after you open it and agree</td></tr>
+<tr><td>Foreground service (location, data sync), wake lock, notifications</td><td>Keep a logging session running and show that it is running</td></tr>
+<tr><td>Internet</td><td>Offline map downloads and crash reports</td></tr>
+</table>
+
+<h2>Your choices</h2>
+<ul>
+<li>Decline or revoke location, Nearby devices or Bluetooth permission in Android settings; the matching features stop.</li>
+<li>Set a privacy zone around places you do not want logged.</li>
+<li>Turn <em>Crash reports</em> off in Settings.</li>
+<li>Don't download map regions if you don't want the map host to see a request.</li>
+<li>Delete sessions in the app, or uninstall the app, to remove the data stored on your phone. We hold none of it, so we cannot delete it for you.</li>
+</ul>
+<p>To ask us to delete crash reports tied to your Firebase installation ID, email us that ID or a description of when a crash happened, and we will delete what we can match. We cannot delete data held by the map host or by apps you export to.</p>
+
+<h2>Children</h2>
+<p>WifiScanning is intended for people aged 13 and over and is not directed at children under 13. We do not knowingly collect personal information from children under 13.</p>
+
+<h2>Changes</h2>
+<p>If this changes, for example when Bluetooth results can be saved or exported, the date above changes and the app update notes will say so.</p>
+
+<h2>Contact</h2>
+<p>sgateori@proton.me</p>
+
+<!-- OPEN: BLE persistence. Code 0.1.4 keeps Bluetooth results in memory only (BLUETOOTH-PLAN phases B+ add storage, logging, export). The page says "not saved". When persistence ships, rewrite to "stored on the device only" and bump the date. -->
+<!-- OPEN: Crash reports are ON by default with a notice (Settings switch "Crash reports", default true), per FIREBASE-TRACKING.md. Other apps use opt-in consent; owner to confirm default-on is intended and that the page may call it that. -->
+<!-- OPEN: Map host is the public Protomaps build server; its own docs ask for light use. If the owner self-hosts an extract, change the host name here. -->
+<!-- OPEN: BLE privacy zone behaviour (skip BLE rows inside the zone?) is an undecided owner question in BLUETOOTH-PLAN section 5; page makes no claim. -->
+<!-- OPEN: apps/wifi/PLAY-DATA-SAFETY-ANSWERS.md did not exist when this page was written; re-check consistency once play-listing has written it. -->
+</body>
+</html>
